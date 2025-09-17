@@ -1,0 +1,53 @@
+# features/commands/commands.devnotes
+# Developer Notes – UrbanAlchemy Commands
+# ---------------------------------------
+
+# Purpose
+# Central hub for Discord bot command logic. Each command interacts with the centralized
+# rewards manager and, where applicable, the blockchain (Polygon/ScaffoldCoin).
+
+# --------------------------------------------------
+# balance.py
+# --------------------------------------------------
+# - Reads current player rewards from rewards.py
+# - Displays balance as float with 4 decimal places
+# - Handles missing users gracefully (returns 0)
+# - No blockchain interaction
+# - Logging: DEBUG prints for traceability
+
+# --------------------------------------------------
+# submit.py
+# --------------------------------------------------
+# - Accrues rewards for completing quests/microquests
+# - Updates rewards.py safely
+# - Ensures concurrent submissions do not corrupt balances
+# - Logs operations for debugging and auditing
+# - Designed to integrate with quest workflow (submit -> update rewards)
+
+# --------------------------------------------------
+# withdraw.py
+# --------------------------------------------------
+# - Allows users to withdraw accrued rewards to a blockchain wallet
+# - Checks balance before deducting
+# - Deducts from rewards manager first (optimistic)
+# - Calls send_tokens in features/blockchain/polygon.py
+# - Handles async transfer, waits for transaction receipt
+# - Refunds user if transfer fails
+# - Logs all steps: balance check, deduction, transfer, refund
+# - Ready for production; blockchain integration verified
+
+# --------------------------------------------------
+# Development Notes
+# --------------------------------------------------
+# - All commands rely on rewards.py as the single source of truth
+# - Withdraw is the only command that triggers blockchain interactions
+# - Balance and submit remain centralized
+# - For testing blockchain calls, polygon.py provides async send_tokens function
+# - All commands should include DEBUG logging
+# - Future commands should follow this template for consistency
+# - Consider automated testing for async withdrawal scenarios
+
+# Usage
+# - Developers should reference these notes before modifying commands
+# - Review rewards.py API when making changes
+# - Maintain consistent float formatting for all token values

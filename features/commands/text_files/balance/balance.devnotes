@@ -1,0 +1,23 @@
+```python
+# ------------------------------
+# UrbanAlchemy Balance Flow
+# ------------------------------
+# User triggers command:
+#   !balance
+#
+# Discord Cog (features/commands/balance.py):
+#   - Fetches user ID from ctx.author
+#   - Calls rewards_manager.get_reward(user_id)
+#   - Sends message to Discord with formatted float balance
+#
+# Rewards Manager (features/rewards/rewards.py):
+#   - get_reward(user_id) → returns current balance (float)
+#   - Ensures consistency with submit/withdraw flows
+#
+# Feedback:
+#   - ctx.send shows "💰 <user>, your accrued rewards: <amount> 🪜SCAF"
+#   - Debug logs print in-memory rewards for troubleshooting
+#
+# Notes:
+#   - Does not modify state, only reads rewards
+#   - Works in tandem with submit.py and withdraw.py

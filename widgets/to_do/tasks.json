@@ -1,0 +1,141 @@
+{
+  "cleanup": [
+    "Remove unused Python virtual environments (.venv_old, .venv_new)"
+  ],
+  "structure": [
+    "Move scripts related to blockchain into `scripts/blockchain`",
+    "Move utilities into `scripts/utils`",
+    "Move notes, zines, and textual assets into `docs` or `assets/text`",
+    "Ensure project folder has clear top-level directories: src, scripts, data, docs"
+  ],
+  "versioning": [
+    "Make sure `.gitignore` excludes virtual environments, compiled files, and sensitive files"
+  ],
+  "dependencies": [
+    "Update `requirements.txt` or `pyproject.toml` with current dependencies"
+  ],
+  "backup": [
+    "Backup important work-in-progress scripts to a cloud or external drive"
+  ],
+  "bot-debug": [
+    "Enable verbose logging in bot code",
+    "Add try/except blocks around critical bot functions",
+    "Write unit tests for key bot modules",
+    "Test bot response to edge cases"
+  ],
+  "integration": [
+    "Log all blockchain activity to persistent storage",
+    "Handle errors if transaction fails",
+    "Confirm bot can sign and send transactions safely"
+  ],
+  "testing": [
+    "Test bot with local simulation before live deployment",
+    "Verify blockchain transactions update state as expected",
+    "Test bot handling multiple concurrent transactions"
+  ],
+  "!wildcard": [
+    "Look at your physical environment: anything slowing you down?",
+    "Identify a task you could delegate or outsource",
+    "reach out to ocean about a day or two of work",
+    "reach out to aaron about the van",
+    "go figure out whats with the electricity in nursery",
+    "Identify one recurring task that could be automated or streamlined",
+    "Scan your notes for loose ideas and decide which to pursue",
+    "Ask yourself: what\u2019s one task that would make tomorrow easier if done today?",
+    "Backup important files or documents that haven\u2019t been backed up recently",
+    "Check software updates or system maintenance that\u2019s overdue",
+    "Identify one small task that you\u2019ve been avoiding and complete it",
+    "Check for pending communications (messages, emails, calls)",
+    "Review recurring meetings: are they still necessary or optimizable?",
+    "Note one habit or workflow that could be improved today"
+  ],
+  "!context": [
+    "\" Review test.py \u2014 ensure basic test coverage and quick sanity checks.\",",
+    "\" Review tests/helpers.py \u2014 utility functions correctness.\",",
+    "\" Review tests/mock_blockchain.py \u2014 ensure simulated blockchain behaves correctly.\",",
+    "\" Review tests/print_file_tree.py \u2014 verify file tree functionality and recent activity detection.\",",
+    "\" Review tests/test_amoy.py \u2014 confirm testnet interactions are reliable.\",",
+    "\" Review tests/test_feature_template.py \u2014 validate feature templates work as intended.\",",
+    "\" Review tests/test_microquests.py \u2014 ensure microquests load and run correctly.\",",
+    "\" Review tests/test_private_threads.py \u2014 check private thread management logic.\",",
+    "\" Review tests/test_reactions.py \u2014 ensure reaction handling is robust.\",",
+    "\" Review tests/test_rewards.py \u2014 verify rewards system correctness.\",",
+    "\" Review tests/test_submit.py \u2014 test command submission thoroughly.\",",
+    "\" Review tests/test_withdraw.py \u2014 validate withdrawal command thoroughly.\"",
+    "\" Review features/updater.py \u2014 ensure update mechanisms are safe, incremental, and compatible with bot features.\",",
+    "\" Review backup.py \u2014 confirm consistent backups, timestamps, and recovery process.\",",
+    "\" Review broom.py \u2014 check integration, modularity, and utility purposes.\",",
+    "\" Review tools/clean_compile_sol.py \u2014 ensure safe cleaning pipeline, avoid deleting critical files.\",",
+    "\" Review print_file_heatmap.py \u2014 consider generating visual heatmaps of active files.\","
+  ],
+  "!reconcile": [
+    "Implement a mock withdrawal function (fixed test values, not touching live balances).",
+    "Connect withdrawal module to blockchain wallet (ethers.js) with safe sandbox key.",
+    "Write on-chain test: bot sends 0.0001 SCAF to a test address.",
+    "Add safeguard: withdrawals only allowed if reward balance \u2265 minimum threshold.",
+    "Link withdrawal module to reward balances (read-only integration first).",
+    "Add logging + error handling around all withdrawal attempts.",
+    "Final integration test: event \u2192 reward accrual \u2192 withdraw flow using testnet.",
+    "Deploy on mainnet with strict environment gating (.env for private key + rate limits).",
+    "Add unit tests for reward accumulation (edge cases: multiple events, zero events, large balances)."
+  ],
+  "!widget": [
+    "Move features/blockchain/zip_project.py \u2192 widgets/"
+  ],
+  "!blockchainRefactor": [
+    "Run full test suite to confirm blockchain functionality intact",
+    "Verify and update any internal references in tests/mock_blockchain.py after move",
+    "Confirm deployment JSON files load correctly in all scripts after move",
+    "Update OpenZeppelin path references in features/blockchain/scripts/deploy_scaffoldcoin.py",
+    "Refactor scripts/deploy.ts to align with features/blockchain folder",
+    "Refactor scripts/deployment_record.py to align with features/blockchain folder",
+    "Document new folder structure and file locations for team reference",
+    "Move features/blockchain/zips/ to UrbanAlchemy_sandbox/zips/ in root for easier archive access and build referencing."
+  ],
+  "!redundancy": [
+    "[HIGH] Check for duplicate deployment JSONs: deployment_records/deployment_record.json vs features/blockchain/deployment_record.json",
+    "[HIGH] Verify per-contract deployment files: deployment_records/per_contract/ScaffoldCoin_deployment.json now in features/blockchain/",
+    "[HIGH] Confirm scripts/deployment_record.py vs features/blockchain/deployment_record.py \u2013 consolidate if redundant",
+    "[HIGH] Deployment scripts: features/blockchain/deploy_scaffoldcoin.py vs scripts/deploy.ts \u2013 unify deployment automation",
+    "[MEDIUM] Mock blockchain tests: tests/mock_blockchain.py vs features/blockchain/mock_blockchain.py \u2013 remove legacy copies",
+    "[MEDIUM] Microquests test data: tests/microquests/mq_data.py vs features/microquests/data.py \u2013 remove outdated duplicates",
+    "[MEDIUM] Tool overlap: tools/address_fixr.py vs blockchain scripts \u2013 remove redundant address normalization logic",
+    "[MEDIUM] ABI/type files: features/blockchain/ethers-contracts/ \u2013 check for duplicate .ts or .d.ts files",
+    "[MEDIUM] Zips: features/blockchain/zips/ \u2013 eventually move to root and remove duplicates",
+    "[LOW] Daily hygiene scripts: widgets/daily_hygeine/backup.py vs broom.py \u2013 consolidate duplicate cleanup/backup functions",
+    "[LOW] Command devnotes: features/commands/text_files/* \u2013 remove redundant or outdated notes",
+    "[LOW] Check tests/ExampleTest.ts vs test/Counter.ts and tests/test_rewards.py \u2013 remove overlapping tests",
+    "[LOW] Misc root files: MyTokenABI.json, bytecode_verifier.py \u2013 verify duplicates in features/blockchain/"
+  ],
+  "daily-hygiene": [
+    "Check TaskQueueApp for current and next 2 queued tasks",
+    "Check Git status for uncommitted changes",
+    "Hydrate and stretch for 5 minutes"
+  ],
+  "!dependencyupdater": [
+    "Add safe auto-install option for missing packages with dry-run logging",
+    "Integrate dependency_tracker into daily_hygiene task queue for daily checks",
+    "Add visual summary: installed, missing, outdated packages, and recent version changes",
+    "Maintain historical dependency log to track changes across 24h, 7d, and monthly intervals",
+    "Ensure all logging and updates are timestamped for auditability",
+    "Convert dependency_checker.py to dependency_tracker.py with dynamic import scanning",
+    "Compare detected packages against current environment using pip freeze",
+    "Maintain a version log (JSON or CSV) for every package used, including timestamps of changes",
+    "Highlight outdated packages and flag major/minor version differences without auto-installing",
+    "Optionally generate or update a requirements.txt / requirements.json based on detected packages and versions"
+  ],
+  "!old": [
+    "Consider automatic markdown docs from file tree + last edit.",
+    "Plan CI/CD for blockchain smart contracts.",
+    "Clean up old .pyc, zip files, caches.",
+    "Standardize naming and module structure.",
+    "Separate language runtimes in tests.",
+    "Add automated top-edited folder/file tracker.",
+    "Version/backup JSON data in data/."
+  ],
+  "!venv": [
+    "search the project for any leftover references to .venv or old venvs and update them to .venv_new",
+    "check PATH resolution with where python or which python and confirm it resolves to .venv_new",
+    "run pytest and deployment scripts inside .venv_new to confirm dependencies are aligned"
+  ]
+}

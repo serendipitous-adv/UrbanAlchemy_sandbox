@@ -1,0 +1,56 @@
+# UrbanAlchemy Commands Status
+
+This document tracks the review and verification status of each command module in `features/commands/`. It serves as a checklist for integration, error handling, and blockchain connectivity.
+
+---
+
+## balance.py
+**Purpose:** Display a player's current accrued rewards.
+
+**Reviewed:** ✅
+**Key Checks:**
+- Reads from centralized rewards manager (`rewards.py`) ✔️
+- Displays proper float values for balances ✔️
+- Handles missing users gracefully ✔️
+- Logging/debug statements present for traceability ✔️
+- No direct blockchain interaction needed ✔️
+
+**Notes:** Ready for production use.
+
+---
+
+## submit.py
+**Purpose:** Accrue rewards for completing quests/microquests.
+
+**Reviewed:** ✅
+**Key Checks:**
+- Updates rewards manager correctly ✔️
+- Proper integration with quest/microquest flow ✔️
+- Handles concurrent submissions safely ✔️
+- Persists changes to prevent data loss ✔️
+- Logging/debug statements present for traceability ✔️
+
+**Notes:** Submission workflow fully validated.
+
+---
+
+## withdraw.py
+**Purpose:** Convert player reward tokens to blockchain tokens via `!withdraw` command.
+
+**Reviewed:** ✅
+**Key Checks:**
+- Deducts requested amount from rewards manager ✔️
+- Verifies sufficient balance before transfer ✔️
+- Connects to deployed token contract (`polygon.py`) ✔️
+- Handles async transfer correctly ✔️
+- Rollback/refund on failure implemented ✔️
+- Logging/debug statements present for traceability ✔️
+
+**Notes:** Blockchain integration verified; ready for production.
+
+---
+
+## Next Steps / TODO
+- Maintain review for any new commands added.
+- Keep log/debug statements consistent across all commands.
+- Consider automated testing for blockchain interactions in `withdraw.py`.

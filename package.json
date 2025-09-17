@@ -1,0 +1,29 @@
+{
+  "name": "urbanalchemy_sandbox",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "compile": "ts-node compile.ts",
+    "deploy": "ts-node scripts/deploy.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "dotenv": "^17.2.2",
+    "ethers": "^6.15.0",
+    "solc": "^0.8.23",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "description": "This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0"
+  }
+}

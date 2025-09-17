@@ -1,0 +1,80 @@
+
+# UrbanAlchemy Commands — Reward Flow
+
+## Overview
+This folder contains all Discord commands that interact with the centralized rewards manager (`features/rewards/rewards.py`).
+These commands implement the full reward lifecycle: viewing balances, accruing rewards, and withdrawing to the blockchain.
+
+---
+
+### Commands
+
+#### 1. balance.py
+# - Reads user balance from the rewards manager.
+# - Shows the current accrued 🪜SCAF tokens.
+# - Flow:
+#   1. User types !balance
+#   2. Cog fetches user ID
+#   3. Calls rewards_manager.get_reward(user_id) → returns float
+#   4. Sends Discord message with formatted balance
+# - Notes: Read-only, does not alter state
+
+#### 2. submit.py
+# - Accrues rewards for completing quests or microquests
+# - Flow:
+#   1. User triggers !submit
+#   2. Cog calculates reward amount
+#   3. Calls rewards_manager.add_reward(user_id, amount)
+#   4. Persists the updated balance
+# - Notes: Modifies state; integrates with microquests and other gameplay features
+
+#### 3. withdraw.py
+# - Handles !withdraw command, transferring tokens to a blockchain wallet
+# - Flow:
+#   1. User types !withdraw <amount> <wallet_address>
+#   2. Cog checks user balance with get_reward(user_id)
+#   3. Deducts amount optimistically via add_reward(user_id, -amount)
+#   4. Attempts blockchain transfer (send_tokens(wallet_address, amount))
+#   5. On failure, rolls back by refunding the deducted amount
+# - Notes: Modifies state and interacts with deployed contracts; ensures crash-safe persistence
+
+---
+
+### Summary
+# All commands rely on features/rewards/rewards.py as the single source of truth for player rewards
+# Together, they implement a safe, persistent, and consistent reward workflow:
+#
+#         ┌──────────────┐
+#         │  submit.py   │
+#         │  (accrue)    │
+#         └─────┬────────┘
+#               │ add_reward(user_id, amount)
+#               ▼
+#         ┌──────────────┐
+#         │ rewards.py   │
+#         │ (centralized │
+#         │  rewards)    │
+#         └─┬───────┬────┘
+#           │       │
+#           │       │ get_reward(user_id)
+#           │       ▼
+#   ┌───────┴─────┐   ┌──────────────┐
+#   │ withdraw.py │   │ balance.py   │
+#   │ (deduct +   │   │ (read only) │
+#   │  blockchain │   └──────────────┘
+#   │  transfer)  │
+#   └─────────────┘
+
+---
+
+### Developer Tips
+# - Always include DEBUG logging in new commands to trace rewards changes and blockchain calls.
+# - Use float formatting consistently: 4 decimal places for all 🪜SCAF amounts.
+# - Withdraw is async: ensure proper await calls and exception handling.
+# - Test withdraw rollbacks by simulating transfer failures in polygon.py (if in test mode).
+# - Balance and submit are centralized: avoid direct blockchain calls here.
+# - For submit, ensure concurrency safety when multiple microquests complete simultaneously.
+# - When adding new commands, follow this template: read, update rewards, persist, log.
+# - Keep rewards.py as the single source of truth; do not duplicate state.
+# - Periodically verify blockchain transactions via receipt status for withdrawals.
+# - Consider automated tests for edge cases: insufficient balance, negative rewards, rapid-fire submits.

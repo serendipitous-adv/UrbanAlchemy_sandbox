@@ -1,0 +1,24 @@
+```python
+# ------------------------------
+# UrbanAlchemy Withdraw Flow
+# ------------------------------
+# User triggers command:
+#   !withdraw <amount> <wallet_address>
+#
+# Discord Cog (features/commands/withdraw.py):
+#   - Calls _withdraw_logic(user_id, amount, wallet_address)
+#   - Checks centralized rewards manager
+#   - Deducts requested tokens
+#
+# Rewards Manager (features/rewards/rewards.py):
+#   - get_reward(user_id) → fetch balance
+#   - add_reward(user_id, -amount) → deduct
+#
+# Blockchain Layer (features/blockchain/polygon.py):
+#   - send_tokens(wallet_address, amount)
+#   - Async transfer to deployed ScaffoldCoin contract
+#   - If transfer fails: rollback via add_reward(user_id, amount)
+#
+# Feedback:
+#   - ctx.send messages user balance, success, or failure
+#   - Logs debug info for tracking

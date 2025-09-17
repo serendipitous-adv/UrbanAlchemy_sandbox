@@ -1,0 +1,24 @@
+```python
+# ------------------------------
+# UrbanAlchemy Submit Flow
+# ------------------------------
+# User triggers command:
+#   !submit <microquest_id> [options]
+#
+# Discord Cog (features/commands/submit.py):
+#   - Validates microquest submission
+#   - Determines earned reward amount
+#   - Calls rewards_manager.add_reward(user_id, earned_amount)
+#
+# Rewards Manager (features/rewards/rewards.py):
+#   - get_reward(user_id) → fetch balance
+#   - add_reward(user_id, earned_amount) → increment balance
+#   - Writes to persistent JSON for crash-safe storage
+#
+# Feedback:
+#   - ctx.send confirms reward earned
+#   - Logs debug info for tracking
+#
+# Notes:
+#   - Works in tandem with balance.py for !balance checks
+#   - Ensures consistency across bot restarts
