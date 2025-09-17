@@ -1,15 +1,69 @@
+# ===============================
 # Python
+# ===============================
 __pycache__/
 *.py[cod]
+*$py.class
 *.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.wheel
+*.egg
+*.manifest
+*.spec
 
 # Virtual environments
-.venv/
 .venv_new/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
 
+# ===============================
+# IDEs & Editors
+# ===============================
 # PyCharm
 .idea/
+*.iml
+*.iws
+# VS Code
+.vscode/
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
 
-# OS files
+# ===============================
+# Logs & Databases
+# ===============================
+*.log
+*.sql
+*.sqlite
+*.sqlite3
+
+# ===============================
+# OS Generated Files
+# ===============================
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Icon?
+Desktop.ini
+
+# ===============================
+# Temporary / cache
+# ===============================
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*.pydevproject
+# Environment / secrets
+.env
+backups/.env.backup
