@@ -1,7 +1,7 @@
 import os
 
 # === Configuration ===
-ROOT_DIR = os.path.abspath("..")
+ROOT_DIR = os.path.abspath("../..")
 EXCLUDE_DIRS = {".venv", ".venv_new", "node_modules", "__pycache__", ".git", ".vscode",
                 ".idea", ".pytest_cache", "artifacts", "backups", "dist", "build"}
 EXCLUDE_PATTERNS = {"openzeppelin", "ERC20", "IERC"}  # nested dependency folders

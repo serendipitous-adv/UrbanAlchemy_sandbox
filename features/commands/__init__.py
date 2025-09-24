@@ -14,7 +14,7 @@ from discord.ext import commands
 
 def setup(bot: commands.Bot):
     """
-    Dynamically registers all cogs in this directory with the Discord bot.
+    Dynamically registers all cogs in this directory with the Discord bot_test.
 
     Args:
         bot: Instance of commands.Bot

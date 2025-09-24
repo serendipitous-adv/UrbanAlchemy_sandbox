@@ -1,0 +1,12 @@
+{
+    "timestamp": "2025-09-24T16:38:21.689014+00:00",
+    "event_type": "Transfer",
+    "contract": "ScaffoldCoin",
+    "tx_hash": "0xEV003",
+    "initiator": null,
+    "details": {
+        "from": "0xFROM",
+        "to": "0xTO",
+        "value": 300
+    }
+}

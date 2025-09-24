@@ -1,0 +1,1 @@
+// contract.js helper placeholder

@@ -30,11 +30,11 @@ async def periodic_updater(client: discord.Client, current_mq_message_ref):
     Periodically updates the microquest message in #microquest-board.
 
     Args:
-        client: Discord bot client
+        client: Discord bot_test client
         current_mq_message_ref: single-element list holding the last posted Message object.
     """
     global CURRENT_MICROQUEST
-    await client.wait_until_ready()  # Ensure bot is fully connected
+    await client.wait_until_ready()  # Ensure bot_test is fully connected
 
     # Cache channels per guild to avoid repeated lookups
     guild_channel_cache = {}

@@ -1,44 +1,58 @@
-import json
-import os
-from solcx import compile_standard, install_solc
+"""
+Update BlockchainLogger for ScaffoldCoin
+----------------------------------------
+This script reads the existing compiled JSON and logs the deployment record
+to BlockchainLogger. It does NOT compile or redeploy the contract.
 
+Usage:
+    python compile_scaffoldcoin.py
+"""
+
+from pathlib import Path
+from features.blockchain.logging_auditing.blockchain_logger import blockchain_logger
+from features.blockchain.logging_auditing.blockchain_logger import blockchain_logger as logger
+
+# ----------------------------
+# Verbose prints
+# ----------------------------
+def vprint(message: str):
+    print(f"[LOGGER] {message}")
+
+# ----------------------------
 # Paths
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTRACTS_DIR = os.path.join(BASE_DIR, "contracts")
-NODE_MODULES_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "node_modules"))
-SOL_FILE = os.path.join(CONTRACTS_DIR, "ScaffoldCoin.sol")
+# ----------------------------
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+vprint(f"Base directory: {BASE_DIR}")
 
-# Install solc
-SOLC_VERSION = "0.8.30"
-install_solc(SOLC_VERSION)
+BUILD_DIR = BASE_DIR / "features" / "blockchain" / "contracts" / "build"
+vprint(f"Build directory: {BUILD_DIR}")
 
-# Read Solidity source
-with open(SOL_FILE, "r", encoding="utf-8") as f:
-    source_code = f.read()
+COMPILED_JSON = BUILD_DIR / "ScaffoldCoin.json"
+vprint(f"Compiled JSON file: {COMPILED_JSON}")
 
-# Compile with remappings
-standard_json_input = {
-    "language": "Solidity",
-    "sources": {"ScaffoldCoin.sol": {"content": source_code}},
-    "settings": {
-        "outputSelection": {
-            "*": {"*": ["abi", "metadata", "evm.bytecode", "evm.sourceMap"]}
-        },
-        # This tells solc: when you see @openzeppelin/, look in node_modules/@openzeppelin/
-        "remappings": [f"@openzeppelin/={NODE_MODULES_DIR.replace(os.sep, '/')}/@openzeppelin/"]
-    }
-}
+if not COMPILED_JSON.exists():
+    raise FileNotFoundError(f"❌ Compiled JSON not found at {COMPILED_JSON}")
 
-compiled_sol = compile_standard(
-    standard_json_input,
-    solc_version=SOLC_VERSION,
-    allow_paths=[CONTRACTS_DIR, NODE_MODULES_DIR]
+# ----------------------------
+# Deployed contract info
+# ----------------------------
+DEPLOYED_ADDRESS = "0xYourTestnetAddressHere"  # <-- replace with actual testnet address
+CONTRACT_NAME = "ScaffoldCoin"
+SOURCE_FILE = "ScaffoldCoin.sol"
+
+vprint(f"Contract name: {CONTRACT_NAME}")
+vprint(f"Source file: {SOURCE_FILE}")
+vprint(f"Deployed address: {DEPLOYED_ADDRESS}")
+
+# ----------------------------
+# Log deployment
+# ----------------------------
+vprint("Logging deployment to BlockchainLogger...")
+record_path = blockchain_logger.log_deployment(
+    contract_name=CONTRACT_NAME,
+    source_file=SOURCE_FILE,
+    deployed_address=DEPLOYED_ADDRESS,
+    compiled_json_path=str(COMPILED_JSON)
 )
 
-# Save compiled output
-BUILD_DIR = os.path.join(BASE_DIR, "build")
-os.makedirs(BUILD_DIR, exist_ok=True)
-with open(os.path.join(BUILD_DIR, "ScaffoldCoin.json"), "w", encoding="utf-8") as f:
-    json.dump(compiled_sol, f, indent=4)
-
-print("✅ ScaffoldCoin compiled successfully! Output in build/ScaffoldCoin.json")
+vprint(f"✅ Deployment record saved at {record_path}")

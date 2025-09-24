@@ -1,0 +1,42 @@
+[
+    {
+        "quest": "Discover the hidden path that connects Riverside to Old Town.",
+        "area": "Town"
+    },
+    {
+        "quest": "Meet with the The Architects at the Riverside to exchange secrets.",
+        "area": "secrets"
+    },
+    {
+        "quest": "Meet with the The Keepers at the Skybridge to exchange secrets.",
+        "area": "secrets"
+    },
+    {
+        "quest": "Meet with the The Architects at the Riverside to exchange secrets.",
+        "area": "secrets"
+    },
+    {
+        "quest": "Complete the ritual of the The Shadow Guild at the Old Town to unlock the city\u2019s mystery.",
+        "area": "mystery"
+    },
+    {
+        "quest": "Discover the hidden path that connects Old Town to Industrial Zone.",
+        "area": "Zone"
+    },
+    {
+        "quest": "Discover the hidden path that connects Market District to Industrial Zone.",
+        "area": "Zone"
+    },
+    {
+        "quest": "Discover the hidden path that connects Riverside to Market District.",
+        "area": "District"
+    },
+    {
+        "quest": "Complete the ritual of the The Wanderers at the Riverside to unlock the city\u2019s mystery.",
+        "area": "mystery"
+    },
+    {
+        "quest": "Meet with the The Alchemists at the Riverside to exchange secrets.",
+        "area": "secrets"
+    }
+]

@@ -89,6 +89,7 @@ async def refresh_microquest(bot: discord.Client):
         #  Store the actual message ID in the current microquest
         data.CURRENT_MICROQUEST["message_id"] = board_message.id
 
+        return board_message
         # react with emoji if present
         if microquest.get("emoji"):
             try:
@@ -117,7 +118,7 @@ async def start_auto_refresh(bot: discord.Client):
 # ----------------------------
 async def post_microquest(bot, mq):
     """Minimal stub that sends a message for testing."""
-    # If a test mock is applied to bot.get_channel().send, this will trigger it
+    # If a test mock is applied to bot_test.get_channel().send, this will trigger it
     channel = getattr(bot, "mock_channel", None)
     if channel:
         return await channel.send("Microquest posted")

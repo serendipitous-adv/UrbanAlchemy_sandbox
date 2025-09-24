@@ -1,10 +1,11 @@
-// create_contract_scripts_full_parseunits.cjs
 const fs = require("fs");
 const path = require("path");
 
 // Paths
-const ABI_FILE = path.join(__dirname, "MyTokenABI.json");
+const ABI_FILE = path.join(__dirname, "../MyTokenABI.json");
 const SCRIPTS_DIR = __dirname;
+
+console.log("Resolved ABI path:", ABI_FILE);
 
 // Dummy ABI placeholder (replace with your compiled contract ABI if available)
 const CONTRACT_ABI = [

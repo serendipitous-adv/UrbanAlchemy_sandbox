@@ -1,11 +1,11 @@
-# widgets/daily_hygeine/dependency_checker.py
 """
 Dependency Checker & Auto-Installer Widget
 ------------------------------------------
-- Checks required packages from requirements.txt
+- Scans project with pipreqs to regenerate requirements.txt
+- Preserves pinned versions, adds new imports
 - Installs missing packages automatically
 - Logs installed / updated packages
-- Highlights outdated packages if possible
+- Highlights outdated packages (does not auto-update)
 """
 
 import subprocess
@@ -14,14 +14,13 @@ from pathlib import Path
 
 # ------------------ Updated: point to project root ------------------
 # Assumes this script lives in widgets/daily_hygeine/
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent  # moves up 3 levels to project root
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent  # moves up 3 levels
 REQ_FILE = PROJECT_ROOT / "requirements.txt"
 
 # --------------------------------------------------------------------
 
 def parse_requirements(path: Path):
     if not path.exists():
-        print(f"[Dependency Checker] requirements.txt not found at {path}")
         return []
     with open(path) as f:
         reqs = [line.strip() for line in f if line.strip() and not line.startswith("#")]
@@ -39,9 +38,55 @@ def install_package(pkg: str):
         return False
 
 
+def regenerate_requirements():
+    """
+    Uses pipreqs to scan the project and update requirements.txt safely.
+    - Keeps pinned versions from the old file
+    - Adds new packages pipreqs detects
+    """
+    print("[Dependency Checker] Scanning project with pipreqs...")
+
+    tmp_file = PROJECT_ROOT / "requirements.new.txt"
+
+    try:
+        subprocess.check_call([
+            sys.executable, "-m", "pipreqs",
+            str(PROJECT_ROOT),
+            "--force",
+            "--savepath", str(tmp_file)
+        ])
+    except subprocess.CalledProcessError:
+        print("[Dependency Checker] pipreqs scan failed. Is pipreqs installed?")
+        return
+
+    # Parse old and new requirements
+    old_reqs = parse_requirements(REQ_FILE)
+    new_reqs = parse_requirements(tmp_file)
+
+    # Build maps for easy merging
+    def req_map(reqs):
+        return {r.split("==")[0].lower(): r for r in reqs}
+
+    old_map = req_map(old_reqs)
+    new_map = req_map(new_reqs)
+
+    # Merge (old pins override new ones)
+    merged = {**new_map, **old_map}
+    merged_reqs = sorted(merged.values())
+
+    # Write merged back
+    with open(REQ_FILE, "w") as f:
+        f.write("\n".join(merged_reqs) + "\n")
+
+    tmp_file.unlink(missing_ok=True)
+
+    print(f"[Dependency Checker] requirements.txt updated with {len(merged_reqs)} packages.")
+
+
 def check_dependencies():
     requirements = parse_requirements(REQ_FILE)
     if not requirements:
+        print("[Dependency Checker] No requirements found.")
         return
 
     # Get currently installed packages
@@ -82,4 +127,5 @@ def check_dependencies():
 
 
 if __name__ == "__main__":
+    regenerate_requirements()
     check_dependencies()

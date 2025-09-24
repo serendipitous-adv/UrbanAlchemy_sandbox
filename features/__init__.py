@@ -16,3 +16,6 @@ def reset_rewards():
     """Reset all rewards (testing only)."""
     global player_rewards
     player_rewards = {}
+
+# Import reactions from the top-level features folder
+from features import reactions

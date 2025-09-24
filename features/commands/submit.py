@@ -11,7 +11,7 @@ from discord.ext import commands
 from discord import Embed
 from features.microquests import data, loader
 from features.rewards import rewards_manager  # ✅ Correct singleton import
-
+from features.microquests.attempts_manager import attempts_manager
 LOG_CHANNEL_NAME = "log"
 
 
@@ -30,10 +30,9 @@ class Submit(commands.Cog):
         # ----------------------------
         # Check active thread attempt
         # ----------------------------
-        attempt = data.THREAD_ATTEMPTS.get(thread.id)
+        attempt = attempts_manager.get_attempt(thread.id)
         if not attempt or attempt["player_id"] != user.id:
             await ctx.send("⚠️ You haven't started this microquest yet or this is not your thread.")
-            print(f"[DEBUG][Submit] No active attempt for user {user.id} in thread {thread.id}")
             return
 
         # ----------------------------
@@ -49,7 +48,7 @@ class Submit(commands.Cog):
         # ----------------------------
         # Generate unique attempt ID
         # ----------------------------
-        unique_id = f"{attempt['quest_id']}-{user.id}-{attempt['timestamp'].isoformat()}"
+        unique_id = f"{attempt['quest_id']}-{user.id}-{attempt['timestamp']}"
         reward_display = f"{attempt['reward']} 🪜 SCAF"
 
         # ----------------------------
@@ -100,8 +99,7 @@ class Submit(commands.Cog):
         # ----------------------------
         # Remove active thread attempt
         # ----------------------------
-        del data.THREAD_ATTEMPTS[thread.id]
-        print(f"[DEBUG][Submit] Removed active attempt for thread {thread.id}")
+        attempts_manager.remove_attempt(thread.id)
 
         # ----------------------------
         # Optionally update global participation

@@ -1,3 +1,11 @@
+var UA = window.UA || {};
+window.UA = UA;
+
+UA.Toolbox = UA.Toolbox || {
+  mode: null
+};
+
+
 var Guilds = (function(){
   var guildTypes = {
     "Garden Guild": "green",

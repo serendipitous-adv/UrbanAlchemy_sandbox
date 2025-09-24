@@ -4,7 +4,7 @@ web3>=6.0.0
 # Load environment variables from .env
 python-dotenv>=1.0.0
 
-# Discord bot framework
+# Discord bot_test framework
 discord.py>=2.6.0
 
 # Optional helpers (async HTTP requests, if needed)

@@ -1,106 +1,118 @@
-UrbanAlchemy_sandbox/
-├── temp.tool.cjs                # Temporary JS tool script (possibly abandoned/partial)
-├── .env                         # Environment variables (RPC URLs, keys, etc.)
-├── README.md                    # Project README
-├── MyTokenABI.json              # ABI definition for main token contract
-├── bytecode_verifier.py         # Script to verify contract bytecode
+UrbanAlchemy_sandbox/                    # Root folder of your project
+├── package.json                         # Node.js project metadata; still references Hardhat
+├── backup.py                             # Python script to back up files/project
+├── bot.py                                # Main Discord bot entry point
+├── MyTokenABI.json                        # ABI for your blockchain token contract
+├── .env                                  # Environment variables (moved out of docs)
 │
-├── data/                        # Persistent JSON storage
-│   ├── player_rewards.json      # Player reward balances
-│   └── test_player_rewards.json # Test reward balances
+├── data/                                 # Persistent project data
+│   ├── player_rewards.json               # Stores accrued player rewards
+│   └── test_player_rewards.json          # Test data for rewards
 │
-├── deployment_records/          # Records and scripts related to contract deployment
-│   ├── deployment_verification.py
-│   └── per_contract/
-│       └── ScaffoldCoin_deployment.json # Specific contract deployment info
+├── docs/                                 # Documentation
+│   ├── .gitignore                        # Ignored files for Git
+│   ├── filetree.annotated                # Saved annotated project tree
+│   ├── requirements.txt                  # Python dependencies
+│   └── README.md                         # General project instructions
 │
-├── features/                    # Core project features
-│   ├── updater.py               # Live update handler / bot updater
-│   ├── reactions.py             # Discord reaction handlers
+├── features/                             # Core Python/JS features
+│   ├── reactions.py                       # Handles Discord reactions, creates threads
+│   ├── updater.py                         # Handles project/bot updates
 │   │
-│   ├── blockchain/              # Blockchain-related scripts and contracts
-│   │   ├── polygon.py           # Polygon async transfer functions
-│   │   ├── verify_bytecode_helper.py   # Helper for bytecode verification
-│   │   ├── deployment_record.json
-│   │   ├── ScaffoldCoin_deployment.json
-│   │   ├── deployment.json
-│   │   ├── contracts/
-│   │   │   └── ScaffoldCoin.sol # Main token contract
-│   │   ├── ethers-contracts/
-│   │   │   ├── hardhat.d.ts
-│   │   │   ├── index.ts
-│   │   │   ├── common.ts
-│   │   │   ├── CounterTest.ts
+│   ├── blockchain/                        # Blockchain scripts and contracts
+│   │   ├── send_tokens.py                 # Send tokens through blockchain interface
+│   │   ├── mock_blockchain.py             # Local testing blockchain
+│   │   ├── deploy.ts                       # Deployment script (TypeScript)
+│   │   ├── deployment_record.py           # Logs deployments
+│   │   ├── verify_bytecode_helper.py      # Verifies contract bytecode
+│   │   ├── contracts/                     # Solidity contracts
+│   │   │   └── ScaffoldCoin.sol          # Main token contract
+│   │   ├── ethers-contracts/              # TypeScript contract wrappers
 │   │   │   ├── Counter.ts
+│   │   │   ├── CounterTest.ts
+│   │   │   ├── common.ts
+│   │   │   ├── hardhat.d.ts               # Hardhat reference; possibly obsolete
+│   │   │   ├── index.ts
 │   │   │   └── factories/
-│   │   │       ├── index.ts
 │   │   │       ├── CounterTest__factory.ts
-│   │   │       └── Counter__factory.ts
-│   │   ├── scripts/
-│   │   │   ├── verify_scaffoldcoin.cjs
+│   │   │       ├── Counter__factory.ts
+│   │   │       └── index.ts
+│   │   ├── scripts/                       # Scripts for deployment, compilation, verification
+│   │   │   ├── compile_scaffoldcoin.py
 │   │   │   ├── contract_helper.cjs
 │   │   │   ├── create_contract_scripts_full_parseunits.cjs
 │   │   │   ├── deploy_scaffoldcoin.py
-│   │   │   └── compile_scaffoldcoin.py
-│   │   └── zips/
-│   │       └── UrbanAlchemy_sandbox_20250912_224554.zip # Archived project zip
+│   │   │   └── verify_scaffoldcoin.cjs
+│   │   └── tools/                         # Helper scripts
+│   │       └── address_fixr.py
 │   │
-│   ├── commands/                # Discord bot command cogs
-│   │   ├── README.commands      # Explanation of commands and usage
-│   │   ├── balance/             # Balance command devnotes
-│   │   │   └── balance.devnotes
-│   │   ├── submit/              # Submit command devnotes
-│   │   │   └── submit.devnotes
-│   │   ├── withdraw/            # Withdraw command devnotes and implementation
-│   │   │   ├── withdraw.devnotes
-│   │   │   └── withdraw.py
-│   │   └── devs/                # General commands devnotes
-│   │       ├── commands.devnotes
-│   │       └── commands.status
-│   │     ... !OF commands
+│   ├── commands/                          # Discord command modules
+│   │   ├── submit.py
+│   │   ├── withdraw.py
+│   │   ├── balance.py
+│   │   └── text_files/                     # Developer notes
+│   │       ├── README.commands
+│   │       ├── balance/ balance.devnotes
+│   │       ├── devs/ commands.devnotes, commands.status
+│   │       ├── submit/ submit.devnotes
+│   │       └── withdraw/ withdraw.devnotes
 │   │
-│   ├── microquests/             # Microquest game system
-│   │   ├── loader.py            # Loads microquest templates
-│   │   └── data.py              # In-memory microquest state
+│   ├── daily_riddle/                       # Daily riddle cog
+│   │   ├── daily_riddle.py
+│   │   └── riddles.env
 │   │
-│   └── rewards/                 # Rewards management
-│       └── rewards.py           # Centralized reward manager
+│   ├── microquests/                        # Microquest data and loader
+│   │   ├── data.py
+│   │   └── loader.py
+│   │
+│   └── rewards/                            # Reward management
+│       └── rewards.py
 │
-├── scripts/                     # Project scripts (deployment, helper scripts)
-│   ├── deployment_record.py
-│   ├── deploy.ts
+├── map/                                   # Web frontend assets
+│   ├── index.html
+│   ├── print_folder_contents.py
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       ├── gateways.js
+│       ├── ridehail.js
+│       ├── map.js
+│       ├── guilds.js
+│       ├── legend.js
+│       └── nodes/
+│           ├── nodes-ui.js
+│           ├── toolbox.js
+│           ├── nodes-helpers.js
+│           ├── nodes-events.js
+│           └── nodes-core.js
+│
+├── scripts/                               # Blockchain transaction scripts
 │   └── send-op-tx.ts
 │
-├── test/                        # Experimental or counter contract tests
-│   └── Counter.ts
-│
-├── tests/                       # Unit & integration tests
-│   ├── print_file_tree.py
-│   ├── active_file_tree.txt
+├── tests/                                 # Python test suite
+│   ├── test_withdraw.py
+│   ├── helpers.py
 │   ├── test_amoy.py
-│   ├── test_rewards.py
-│   ├── ExampleTest.ts
+│   ├── test_feature_template.py
+│   ├── test_private_threads.py
 │   └── microquests/
 │       ├── mq_data.py
 │       └── test_microquests.py
-│     ... !OF tests
 │
-├── tools/                        # Project utility files
-│   ├── address_fixr.py          # Script to fix or normalize addresses
-│   └── filetree.annotated       # Annotated project tree
+├── trash/                                 # Discarded files
 │
-├── trash/                        # Deleted/redundant files logged by checker
-│
-└── widgets/                      # UI, helper, or maintenance scripts
-    ├── master_file_tender.py
-    ├── print_file_tree.py
-    ├── daily_hygeine/           # Maintenance / hygiene scripts
-    │   ├── redundancy_checker.py
+└── widgets/                               # Optional/experimental utilities
+    ├── daily_hygeine/
     │   ├── dependency_checker.py
-    │   ├── backup.py
+    │   ├── redundancy_checker.py
     │   └── broom.py
-    └── to_do/
-        ├── tasks.json
-        ├── completed_tasks.json
-        ├── last_reset.txt
-        └── to_do.py              # Ongoing refactor / task management script
+    │
+    ├── file_management/
+    │   ├── master_file_tender.py
+    │   └── print_file_tree.py
+    │
+    └── to_do/                              # In-project to-do list widget
+        ├── tasks.json                      # Active tasks
+        ├── completed_tasks.json            # Completed tasks
+        ├── last_reset.txt                   # Timestamp of last reset
+        └── to_do.py                         # Python code managing the to-do widget

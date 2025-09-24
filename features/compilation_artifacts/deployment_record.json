@@ -1,0 +1,10 @@
+{
+    "ScaffoldCoin": {
+        "timestamp": "2025-09-23T07:37:27.284600+00:00",
+        "address": "0xABC123",
+        "abi": [],
+        "bytecode": null,
+        "source_file": "ScaffoldCoin.sol",
+        "compiled_json_path": null
+    }
+}

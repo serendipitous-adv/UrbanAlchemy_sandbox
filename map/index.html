@@ -2,9 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>$Title$</title>
+  <title>UrbanAlchemy Guild Map</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
 </head>
 <body>
-$END$
+  <div id="map" style="width:100%; height:100vh;"></div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+  <!-- Core map -->
+  <script src="js/map.js"></script>
+
+  <!-- Nodes -->
+  <script src="js/nodes/nodes-core.js"></script>
+  <script src="js/nodes/nodes-events.js"></script>
+  <script src="js/nodes/nodes-helpers.js"></script>
+  <script src="js/nodes/nodes-ui.js"></script>
+  <script src="js/nodes/toolbox.js"></script>
+
+  <!-- Other features -->
+  <script src="js/ridehail.js"></script>
+  <script src="js/guilds.js"></script>
+  <script src="js/legend.js"></script>
 </body>
 </html>

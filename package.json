@@ -14,11 +14,7 @@
     "solc": "^0.8.23",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
-  },
-  "description": "This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.",
-  "main": "index.js",
-  "directories": {
-    "test": "tests"
+
   },
   "keywords": [],
   "author": "",

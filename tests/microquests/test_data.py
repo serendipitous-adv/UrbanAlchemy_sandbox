@@ -1,4 +1,4 @@
-# mq_data.py (for tests only)
+# test_data.py (for tests only)
 
 CURRENT_MICROQUEST = {
     "id": "test-quest-1",

@@ -1,26 +1,25 @@
 /**
- * toolbox.js
- * Right-click context menu for UrbanAlchemy map.
+ * nodes/toolbox.js
+ * Handles the right-click context menu for UrbanAlchemy nodes.
  * Features:
- *  - Direct node placement or ridehail initiation at right-click location
- *  - Highlight menu items on hover
- *  - Crosshair cursor by default
+ *  - Place a node at the right-click location
+ *  - Hail a ride from the right-click location
+ *  - Highlights menu items on hover
+ *  - Uses UA.Toolbox.mode for mode management
  */
 
 var UA = window.UA || {};
 window.UA = UA;
 
-// Ensure Toolbox exists for mode management
-UA.Toolbox = UA.Toolbox || {
-  mode: null
-};
+// Ensure Toolbox namespace exists
+UA.Toolbox = UA.Toolbox || { mode: null };
 
 /**
- * Show dynamic right-click context menu
+ * Show dynamic context menu at a right-click location.
  * @param {L.LeafletMouseEvent} e - Leaflet contextmenu event
  */
 UA.Toolbox.showContextMenu = function(e) {
-  // Remove old menu if it exists
+  // Remove existing menu
   var oldMenu = document.getElementById("map-context-menu");
   if (oldMenu) oldMenu.remove();
 
@@ -38,14 +37,14 @@ UA.Toolbox.showContextMenu = function(e) {
   menu.style.boxShadow = "0 2px 6px rgba(0,0,0,0.2)";
   menu.style.cursor = "default";
 
-  // Menu options with hover effect
+  // Menu options
   menu.innerHTML = `
     <div class="menu-item" id="place-node">Place a Node Here</div>
     <div class="menu-item" id="hail-ride">Hail a Ride From Here</div>
   `;
   document.body.appendChild(menu);
 
-  // Highlight hover
+  // Hover highlight for menu items
   Array.from(menu.getElementsByClassName("menu-item")).forEach(item => {
     item.style.padding = "4px 6px";
     item.onmouseover = () => item.style.backgroundColor = "#eee";
@@ -53,26 +52,28 @@ UA.Toolbox.showContextMenu = function(e) {
   });
 
   /**
-   * Place Node directly at right-click location
+   * Place a node immediately at the right-click location
    */
   document.getElementById("place-node").onclick = function() {
     UA.Toolbox.mode = "activate";
-    // Show placement panel immediately at right-click coords
-    UA.nodes.showPlacementPanel(e.latlng);
+    if (UA.nodes && UA.nodes.showPlacementPanel) {
+      UA.nodes.showPlacementPanel(e.latlng);
+    }
     menu.remove();
   };
 
   /**
-   * Hail a Ride directly from right-click location
+   * Hail a ride immediately from the right-click location
    */
   document.getElementById("hail-ride").onclick = function() {
     UA.Toolbox.mode = "ridehail";
+    UA.ridehail = UA.ridehail || {};
     UA.ridehail.points = [e.latlng];
     menu.remove();
     alert("Ridehail started. Click the destination point on the map.");
   };
 
-  // Remove menu if clicking outside
+  // Remove menu when clicking outside
   document.addEventListener('click', function removeMenu(ev) {
     if (!menu.contains(ev.target)) {
       menu.remove();
@@ -82,7 +83,9 @@ UA.Toolbox.showContextMenu = function(e) {
 };
 
 /**
- * Initialize toolbox
+ * Initialize Toolbox
+ * - Sets up context menu on right-click
+ * - Applies default crosshair cursor
  */
 UA.Toolbox.init = function() {
   if (!UA.map) {
@@ -90,17 +93,11 @@ UA.Toolbox.init = function() {
     return;
   }
 
-  // Show menu on right-click
-  UA.map.on('contextmenu', function(e) {
-    UA.Toolbox.showContextMenu(e);
-  });
+  UA.map.on('contextmenu', UA.Toolbox.showContextMenu);
 
-  // Default crosshair cursor
   var mapEl = document.getElementById("map");
-  if (mapEl) {
-    mapEl.style.cursor = "crosshair";
-  }
+  if (mapEl) mapEl.style.cursor = "crosshair";
 };
 
-// Initialize immediately
+// Initialize Toolbox immediately
 UA.Toolbox.init();

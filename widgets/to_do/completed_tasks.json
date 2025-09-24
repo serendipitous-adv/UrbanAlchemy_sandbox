@@ -393,5 +393,535 @@
     "task": "Review current goals for the day",
     "tag": "daily-hygiene",
     "timestamp": "2025-09-16T18:08:39.783608"
+  },
+  {
+    "task": "Remove unused Python virtual environments (.venv_old, .venv_new)",
+    "tag": "cleanup",
+    "timestamp": "2025-09-16T21:32:09.547499"
+  },
+  {
+    "task": "Move features/blockchain/zip_project.py \u2192 widgets/",
+    "tag": "!widget",
+    "timestamp": "2025-09-16T21:37:38.789455"
+  },
+  {
+    "task": "Check TaskQueueApp for current and next 2 queued tasks",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-16T23:48:58.894906"
+  },
+  {
+    "task": "Make sure `.gitignore` excludes virtual environments, compiled files, and sensitive files",
+    "tag": "versioning",
+    "timestamp": "2025-09-17T00:30:09.653204"
+  },
+  {
+    "task": "Run broom.py to clear temporary files, caches, and backups",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T19:52:45.668441"
+  },
+  {
+    "task": "Run backup.py to back up .env and config files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T19:53:24.894121"
+  },
+  {
+    "task": "Check Git status for uncommitted changes",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T19:53:37.814408"
+  },
+  {
+    "task": "Check for outdated Python packages and update if needed",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:02:28.848280"
+  },
+  {
+    "task": "Archive old completed tasks if desired",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:02:34.965276"
+  },
+  {
+    "task": "Review TaskQueueApp for leftover tasks from yesterday",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:02:38.527410"
+  },
+  {
+    "task": "Move postponed tasks to today's queue",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:02:41.305838"
+  },
+  {
+    "task": "Paste new tasks or project notes into TaskQueueApp with tags",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:02:47.703769"
+  },
+  {
+    "task": "Clean project folder from unnecessary files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:13:51.509565"
+  },
+  {
+    "task": "Ensure virtual environment is activated",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:13:54.422416"
+  },
+  {
+    "task": "Verify Python dependencies are installed",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:14:02.872323"
+  },
+  {
+    "task": "Open editors/terminals in correct project root",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:14:09.989759"
+  },
+  {
+    "task": "Clear desk of unrelated items",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:28:27.054476"
+  },
+  {
+    "task": "Wipe keyboard, monitor, and peripherals",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:41:54.559921"
+  },
+  {
+    "task": "Close unused applications",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:42:28.926456"
+  },
+  {
+    "task": "Restart terminal or IDE if lagging",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:42:31.616694"
+  },
+  {
+    "task": "Review current goals for the day",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:42:38.837995"
+  },
+  {
+    "task": "Check TaskQueueApp for current and next 2 queued tasks",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-18T20:42:46.319300"
+  },
+  {
+    "task": "Move utilities into `scripts/utils`",
+    "tag": "structure",
+    "timestamp": "2025-09-18T21:08:50.976244"
+  },
+  {
+    "task": "Move notes, zines, and textual assets into `docs` or `assets/text`",
+    "tag": "structure",
+    "timestamp": "2025-09-18T21:23:10.592195"
+  },
+  {
+    "task": "Ensure project folder has clear top-level directories: src, scripts, data, docs",
+    "tag": "structure",
+    "timestamp": "2025-09-18T21:23:17.454602"
+  },
+  {
+    "task": "Move scripts related to blockchain into `scripts/blockchain`",
+    "tag": "structure",
+    "timestamp": "2025-09-18T21:23:26.086533"
+  },
+  {
+    "task": "Update `requirements.txt` or `pyproject.toml` with current dependencies",
+    "tag": "dependencies",
+    "timestamp": "2025-09-18T21:23:38.997727"
+  },
+  {
+    "task": "Backup important work-in-progress scripts to a cloud or external drive",
+    "tag": "backup",
+    "timestamp": "2025-09-18T21:49:47.944874"
+  },
+  {
+    "task": "Enable verbose logging in bot code",
+    "tag": "bot-debug",
+    "timestamp": "2025-09-18T21:56:23.053577"
+  },
+  {
+    "task": "Add try/except blocks around critical bot functions",
+    "tag": "bot-debug",
+    "timestamp": "2025-09-18T22:05:00.763655"
+  },
+  {
+    "task": "Move tests/microquests/test_microquests.py to tests/microquests/test_loader.py",
+    "tag": "!tests_move",
+    "timestamp": "2025-09-18T23:15:12.974419"
+  },
+  {
+    "task": "Move tests/microquests/mq_data.py to tests/microquests/test_data.py",
+    "tag": "!tests_move",
+    "timestamp": "2025-09-18T23:15:57.332218"
+  },
+  {
+    "task": "Move tests/test_private_threads.py to tests/bot/test_reactions.py",
+    "tag": "!tests_move",
+    "timestamp": "2025-09-18T23:27:05.760315"
+  },
+  {
+    "task": "Move tests/helpers.py to tests/helpers/test_helpers.py",
+    "tag": "!tests_move",
+    "timestamp": "2025-09-18T23:27:41.873652"
+  },
+  {
+    "task": "Move tests/test_feature_template.py to tests/feature_templates/test_feature_template.py",
+    "tag": "!tests_move",
+    "timestamp": "2025-09-18T23:29:46.145089"
+  },
+  {
+    "task": "Hydrate and stretch for 5 minutes",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-19T01:58:39.059546"
+  },
+  {
+    "task": "Check features/blockchain/scripts/contract_helper.cjs for how it references MyTokenABI.json and note whether it uses a relative or absolute path.",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T05:20:57.572779"
+  },
+  {
+    "task": "Check features/blockchain/scripts/create_contract_scripts_full_parseunits.cjs for its reference to MyTokenABI.json in the same way.",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T05:21:52.657706"
+  },
+  {
+    "task": "Update paths in both scripts to point to the new location: features/blockchain/MyTokenABI.json.",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T14:09:17.126092"
+  },
+  {
+    "task": "Verify that the scripts still run correctly after updating the paths (e.g., test read/load operations).",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T15:19:42.447003"
+  },
+  {
+    "task": "Move MyTokenABI.json into features/blockchain/.",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T15:19:59.550367"
+  },
+  {
+    "task": "Optionally update your widgets/to_do/tasks.json if you want task paths to reflect the new location (metadata only, no functional impact).",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T15:20:13.167695"
+  },
+  {
+    "task": "Run Master File Tender\u2019s broken import scan to confirm no other files reference the old path.",
+    "tag": "!scriptreferences",
+    "timestamp": "2025-09-19T15:43:48.104391"
+  },
+  {
+    "task": "-testing Write unit tests for key bot modules and critical flows",
+    "tag": "!bot",
+    "timestamp": "2025-09-19T23:40:28.851499"
+  },
+  {
+    "task": "-testing Ensure private threads, rewards, and reactions work correctly with AsyncMock",
+    "tag": "!bot",
+    "timestamp": "2025-09-20T04:38:32.811966"
+  },
+  {
+    "task": "Run broom.py to clear temporary files, caches, and backups",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:39:33.777606"
+  },
+  {
+    "task": "Run backup.py to back up .env and config files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:41:04.690470"
+  },
+  {
+    "task": "Check for outdated Python packages and update if needed",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:41:46.547739"
+  },
+  {
+    "task": "Archive old completed tasks if desired",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:41:50.682375"
+  },
+  {
+    "task": "Review TaskQueueApp for leftover tasks from yesterday",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:41:53.731491"
+  },
+  {
+    "task": "Move postponed tasks to today's queue",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:41:56.602824"
+  },
+  {
+    "task": "Paste new tasks or project notes into TaskQueueApp with tags",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:42:00.512624"
+  },
+  {
+    "task": "Clean project folder from unnecessary files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:43:35.617437"
+  },
+  {
+    "task": "Ensure virtual environment is activated",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:43:38.998178"
+  },
+  {
+    "task": "Verify Python dependencies are installed",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:43:42.737926"
+  },
+  {
+    "task": "Open editors/terminals in correct project root",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:43:46.338298"
+  },
+  {
+    "task": "Clear desk of unrelated items",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:45:42.961854"
+  },
+  {
+    "task": "Wipe keyboard, monitor, and peripherals",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:45:59.920498"
+  },
+  {
+    "task": "Close unused applications",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:47:02.008722"
+  },
+  {
+    "task": "Restart terminal or IDE if lagging",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:47:03.444246"
+  },
+  {
+    "task": "Review current goals for the day",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:47:10.759355"
+  },
+  {
+    "task": "Check TaskQueueApp for current and next 2 queued tasks",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T04:52:20.626967"
+  },
+  {
+    "task": "Check Git status for uncommitted changes",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T15:22:51.520555"
+  },
+  {
+    "task": "Stage and commit completed work",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T15:29:44.648035"
+  },
+  {
+    "task": "-testing Wrap bot events (on_message, on_ready, on_raw_reaction_add, setup_microquests) in try/except for safe error handling",
+    "tag": "!bot",
+    "timestamp": "2025-09-20T16:44:34.043568"
+  },
+  {
+    "task": "-testing Add logging for async events and reward operations with verbose mode toggle",
+    "tag": "!bot",
+    "timestamp": "2025-09-20T20:22:06.904240"
+  },
+  {
+    "task": "-testing Set up unit test for daily riddle feature",
+    "tag": "!bot",
+    "timestamp": "2025-09-20T20:23:07.547099"
+  },
+  {
+    "task": "-testing Centralize balance/rewards logic into features/utils/rewards_helpers.py and refactor cogs to use it",
+    "tag": "!bot",
+    "timestamp": "2025-09-20T20:30:07.421864"
+  },
+  {
+    "task": "-testing Test bot response to edge cases and concurrent transactions",
+    "tag": "!bot",
+    "timestamp": "2025-09-20T20:30:13.637375"
+  },
+  {
+    "task": "Hydrate and stretch for 5 minutes",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-20T20:30:19.004021"
+  },
+  {
+    "task": "Run broom.py to clear temporary files, caches, and backups",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-21T20:21:29.152448"
+  },
+  {
+    "task": "Run backup.py to back up .env and config files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-21T20:30:01.446650"
+  },
+  {
+    "task": "Check for outdated Python packages and update if needed",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-21T21:20:53.435296"
+  },
+  {
+    "task": "-scripts Log all blockchain activity to persistent storage",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-23T02:12:11.598409"
+  },
+  {
+    "task": "Run broom.py to clear temporary files, caches, and backups",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-23T02:13:26.877323"
+  },
+  {
+    "task": "Run backup.py to back up .env and config files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-23T02:13:43.584867"
+  },
+  {
+    "task": "-scripts Handle errors if transaction fails",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-23T22:39:00.580459"
+  },
+  {
+    "task": "Run broom.py to clear temporary files, caches, and backups",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:36:45.454196"
+  },
+  {
+    "task": "Run backup.py to back up .env and config files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:39:29.430716"
+  },
+  {
+    "task": "Archive old completed tasks if desired",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:39:59.427367"
+  },
+  {
+    "task": "Review TaskQueueApp for leftover tasks from yesterday",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:02.433459"
+  },
+  {
+    "task": "Move postponed tasks to today's queue",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:04.865016"
+  },
+  {
+    "task": "Paste new tasks or project notes into TaskQueueApp with tags",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:13.451528"
+  },
+  {
+    "task": "Clean project folder from unnecessary files",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:31.385552"
+  },
+  {
+    "task": "Ensure virtual environment is activated",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:35.266284"
+  },
+  {
+    "task": "Verify Python dependencies are installed",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:44.680154"
+  },
+  {
+    "task": "Open editors/terminals in correct project root",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T09:40:53.418956"
+  },
+  {
+    "task": "-scripts Confirm bot can sign and send transactions safely",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-24T10:11:41.274135"
+  },
+  {
+    "task": "-scripts Verify blockchain transactions update state as expected",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-24T10:53:40.447249"
+  },
+  {
+    "task": "-scripts Implement mock withdrawal with fixed test values",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-24T10:53:59.337331"
+  },
+  {
+    "task": "-scripts Connect withdrawal module to sandbox wallet, add safeguards and logging",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-24T11:24:16.588638"
+  },
+  {
+    "task": "-scripts Final integration test: event \u2192 reward accrual \u2192 withdraw flow using testnet",
+    "tag": "!blockchain",
+    "timestamp": "2025-09-24T11:43:11.664387"
+  },
+  {
+    "task": "-management Review TaskQueueApp for leftover tasks from yesterday and check current/next 2 queued tasks",
+    "tag": "!task",
+    "timestamp": "2025-09-24T12:27:58.330136"
+  },
+  {
+    "task": "-hygiene Run broom.py, backup.py, check Git status, commit completed work",
+    "tag": "!daily",
+    "timestamp": "2025-09-24T12:28:07.281679"
+  },
+  {
+    "task": "-hygiene Check/update Python packages, virtual environment, and project dependencies",
+    "tag": "!daily",
+    "timestamp": "2025-09-24T12:28:10.859942"
+  },
+  {
+    "task": "-hygiene Open editors/terminals in correct root, close unused applications, clear desk",
+    "tag": "!daily",
+    "timestamp": "2025-09-24T12:28:14.823238"
+  },
+  {
+    "task": "Ensure all references to .venv point to .venv_new, confirm PATH resolution",
+    "tag": "!environment",
+    "timestamp": "2025-09-24T12:28:58.992840"
+  },
+  {
+    "task": "Run pytest and deployment scripts inside .venv_new",
+    "tag": "!environment",
+    "timestamp": "2025-09-24T12:29:01.155061"
+  },
+  {
+    "task": "Convert dependency_checker.py \u2192 dependency_tracker.py, integrate into daily hygiene queue",
+    "tag": "!environment",
+    "timestamp": "2025-09-24T12:29:03.311358"
+  },
+  {
+    "task": "Clear desk of unrelated items",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:34:40.415875"
+  },
+  {
+    "task": "Wipe keyboard, monitor, and peripherals",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:36:09.303496"
+  },
+  {
+    "task": "Close unused applications",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:39:46.314348"
+  },
+  {
+    "task": "Restart terminal or IDE if lagging",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:39:48.857083"
+  },
+  {
+    "task": "Review current goals for the day",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:39:54.755061"
+  },
+  {
+    "task": "Check TaskQueueApp for current and next 2 queued tasks",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:39:57.813715"
+  },
+  {
+    "task": "Check Git status for uncommitted changes",
+    "tag": "daily-hygiene",
+    "timestamp": "2025-09-24T12:40:17.075140"
   }
 ]

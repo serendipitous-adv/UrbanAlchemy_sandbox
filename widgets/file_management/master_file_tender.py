@@ -14,7 +14,7 @@ import re
 PROJECT_ROOT = r"C:\Users\charl\PycharmProjects\UrbanAlchemy_sandbox"
 TARGET_FOLDER = os.path.join(PROJECT_ROOT, "features", "blockchain")
 SCAN_EXTENSIONS = [".py", ".ts", ".cjs", ".json"]
-BLOCKCHAIN_KEYWORDS = ["blockchain", "deploy", "contracts", "scaffoldcoin", "polygon"]
+BLOCKCHAIN_KEYWORDS = ["blockchain", "deploy", "contracts", "scaffoldcoin", "polygon", "mytokenabi", "contract_verification", "bytecode_verification"]
 EXCLUDE_FOLDERS = [".venv_new", "node_modules"]
 
 # --- FUNCTIONS ---
